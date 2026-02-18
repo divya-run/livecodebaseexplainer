@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080C10;
+  --surface: #0D1117;
+  --border: #1C2333;
+  --border-bright: #2D3F55;
+  --text: #E6EDF3;
+  --text-dim: #7D8590;
+  --accent: #39D353;
+  --accent-blue: #58A6FF;
+  --accent-orange: #F0883E;
+  --accent-purple: #BC8CFF;
+  --glow: rgba(57, 211, 83, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  height: 100%;
+  overflow: hidden;
+}
+
+#__next, main { height: 100%; }
+
+/* React Flow overrides */
+.react-flow__background { background: var(--bg) !important; }
+.react-flow__controls { 
+  background: var(--surface) !important; 
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+.react-flow__controls-button { 
+  background: transparent !important; 
+  border: none !important;
+  color: var(--text-dim) !important;
+  fill: var(--text-dim) !important;
+}
+.react-flow__controls-button:hover { 
+  background: var(--border) !important;
+}
+.react-flow__minimap {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--glow); }
+  50% { box-shadow: 0 0 20px 4px var(--glow); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 0.4s ease forwards;
+}
+
+.node-glow-green { box-shadow: 0 0 16px rgba(57, 211, 83, 0.4), 0 0 32px rgba(57, 211, 83, 0.15); }
+.node-glow-blue  { box-shadow: 0 0 16px rgba(88, 166, 255, 0.4), 0 0 32px rgba(88, 166, 255, 0.15); }
+.node-glow-orange{ box-shadow: 0 0 16px rgba(240, 136, 62, 0.4), 0 0 32px rgba(240, 136, 62, 0.15); }
+.node-glow-purple{ box-shadow: 0 0 16px rgba(188, 140, 255, 0.4), 0 0 32px rgba(188, 140, 255, 0.15); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
